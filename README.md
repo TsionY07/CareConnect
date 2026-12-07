@@ -1,5 +1,12 @@
 # CareConnect
 
+## Live deployment
+
+- Frontend: https://care-connect-jade-rho.vercel.app
+- Backend: https://careconnect-yz4k.onrender.com
+
+The backend is hosted on Render's free tier and may spin down after inactivity. The first request after inactivity can take longer while the service starts.
+
 CareConnect currently implements the first patient-and-appointment release from the project plan: patient registration and sign-in, editable patient profile, provider discovery, provider availability, appointment booking/rescheduling/cancellation, and role-based dashboards.
 
 ## Local Setup
