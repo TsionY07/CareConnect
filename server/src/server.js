@@ -12,7 +12,7 @@ const port = Number(process.env.PORT || 4000)
 async function startServer() {
 	await initializeDatabase()
 	console.log('CareConnect database schema initialized.')
-	const server = app.listen(port)
+	const server = app.listen(port, '0.0.0.0')
 	await once(server, 'listening')
 	console.log(`CareConnect API listening on port ${port}`)
 }
