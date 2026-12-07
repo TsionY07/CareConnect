@@ -6,6 +6,7 @@
 - Backend: https://careconnect-yz4k.onrender.com
 
 The backend is hosted on Render's free tier and may spin down after inactivity. The first request after inactivity can take longer while the service starts.
+Use synthetic data only in the public demo. Do not enter real patient or regulated health information.
 
 CareConnect currently implements the first patient-and-appointment release from the project plan: patient registration and sign-in, editable patient profile, provider discovery, provider availability, appointment booking/rescheduling/cancellation, and role-based dashboards.
 
@@ -22,12 +23,14 @@ Requirements: Node.js 20+ and PostgreSQL 14+.
    npm --prefix client install
    ```
 
-4. Seed the optional demo users (the schema is created automatically at API startup):
+4. To seed optional local demo accounts, set a private `DEMO_PASSWORD` in `server/.env`, then run:
 
    ```powershell
    npm --prefix server run db:setup
    npm --prefix server run db:seed
    ```
+
+   Never commit or share the `DEMO_PASSWORD`. Demo seeding is disabled in production.
 
 5. Run the API and client in separate terminals:
 
@@ -38,14 +41,7 @@ Requirements: Node.js 20+ and PostgreSQL 14+.
 
    Open the Vite URL shown in the client terminal. The client proxies `/api` requests to `http://localhost:4000`.
 
-Demo provider profiles use Ethiopian names and Addis Ababa locations. All demo provider and admin accounts use password `CareConnectDemo1!`:
-
-- `admin@careconnect.test`
-- `hana.bekele@careconnect.test`
-- `dawit.tesfaye@careconnect.test`
-- `selamawit.mekonnen@careconnect.test`
-
-These provider accounts display as Dr. Hana Bekele (Bole), Dr. Dawit Tesfaye (Kazanchis), and Dr. Selamawit Mekonnen (Lideta). Appointment dates and times display in the `Africa/Addis_Ababa` timezone. Demo phone inputs use the `+251` country code as a hint.
+The optional local seed creates synthetic provider profiles and availability in Addis Ababa. It does not create appointments. Appointment dates and times display in the `Africa/Addis_Ababa` timezone. Demo phone inputs use the `+251` country code as a hint.
 
 Patient accounts are created through the registration page.
 

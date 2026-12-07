@@ -15,7 +15,11 @@ async function seedDemo() {
   if (process.env.NODE_ENV === 'production') {
     throw new Error('Demo accounts cannot be seeded in production.')
   }
-  const passwordHash = await bcrypt.hash('CareConnectDemo1!', 12)
+  const demoPassword = process.env.DEMO_PASSWORD
+  if (!demoPassword || demoPassword.length < 12) {
+    throw new Error('Set a private DEMO_PASSWORD of at least 12 characters in server/.env before seeding.')
+  }
+  const passwordHash = await bcrypt.hash(demoPassword, 12)
   await pool.query(
     `INSERT INTO users (email, password_hash, role)
      VALUES ($1, $2, 'admin')
@@ -74,7 +78,7 @@ async function seedDemo() {
       }
     }
   }
-  console.log('Demo users seeded. Use admin@careconnect.test or a Habesha provider email with password CareConnectDemo1!.')
+  console.log('Demo users seeded with the private local DEMO_PASSWORD.')
 }
 
 seedDemo()
